@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+logger/*.log
+logger/*.jsonl
+logger/*.db
+logger/consent.json

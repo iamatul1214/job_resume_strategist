@@ -1,0 +1,53 @@
+app:
+  name: JobFit Strategist
+  max_resume_file_mb: 10
+  assessment_timeout_seconds: 60
+  max_retries: 2
+
+llm:
+  mode: hosted_groq
+  hosted_provider: groq
+  groq_model: llama-3.3-70b-versatile
+  temperature: 0.0
+  max_tokens: 4096
+  timeout_seconds: 45
+  offline_provider: ollama
+  ollama_model: llama3.1:8b
+
+scoring:
+  category_weights:
+    years_of_experience: 0.20
+    type_of_experience: 0.30
+    hard_skills: 0.25
+    soft_skills: 0.10
+    education: 0.10
+    cultural_signals: 0.05
+  match_level_scores:
+    strong: 1.0
+    partial: 0.5
+    weak: 0.25
+    none: 0.0
+  must_have_multiplier: 3.0
+  nice_to_have_multiplier: 1.0
+  recency_modifiers:
+    current_or_last_2_years: 1.0
+    years_2_to_5: 0.85
+    years_5_to_10: 0.7
+    older_than_10: 0.5
+    not_applicable: 1.0
+  recency_applies_to:
+    - years_of_experience
+    - type_of_experience
+    - hard_skills
+  must_have_penalty:
+    base_cap: 70.0
+    variable_cap_range: 30.0
+    count_match_levels:
+      - strong
+      - partial
+
+storage:
+  enabled: true
+  root_dir: logger
+  db_name: history.db
+  consent_file: consent.json
