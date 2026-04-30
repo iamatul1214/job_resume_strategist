@@ -63,3 +63,12 @@ tail -f logger/app.log
 All scoring and model settings live in `config.yaml`.
 - `llm.mode`: `hosted_groq` (default) or `offline_ollama`.
 - Weights, match-level scores, must-have multipliers, and penalty curve are configurable.
+
+
+## UI Preview
+
+![JobFit Strategist UI - Match Summary](docs/images/ui-match-summary.png)
+
+<p align="center">
+  <img src="docs/images/ui-match-summary.png" alt="JobFit Strategist UI" width="900" />
+</p>
